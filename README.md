@@ -3,7 +3,7 @@
 Final-year B.Tech Computer Science & Engineering student focused on security engineering, automation, and defensive operations. Building Python security tooling, hardened Linux labs, and structured threat intelligence documentation.
 
 ## Skills & Technologies
-- **Languages & Automation:** Python, Bash, Ansible, Docker, GitHub Actions
+- **Languages & Automation:** Python, Bash, SQL, Git, Ansible, Docker, GitHub Actions
 - **Defensive & Infrastructure:** Linux Administration, Wazuh (SIEM), UFW, Wireshark, tcpdump
 - **Threat Intelligence & OSINT:** Whonix, Tor, urlscan.io, AlienVault OTX, ICANN RDAP, MITRE ATT&CK, Diamond Model, Admiralty System
 - **AppSec & Fundamentals:** Burp Suite, Nmap, OWASP Top 10, Root Cause Analysis, Vulnerability Triage
@@ -17,13 +17,16 @@ Final-year B.Tech Computer Science & Engineering student focused on security eng
 - Includes mocked `pytest` unit tests, a non-root `python:3.12-slim` Docker image, and SHA-pinned GitHub Actions CI (`Gitleaks`, `Bandit`, `pytest`, and `Trivy` scanning for fixable `HIGH`/`CRITICAL` CVEs).
 
 ### [Ansible-Linux-Hardening](https://github.com/Zeskr/Ansible-Linux-Hardening)
-**Ansible • Linux Security • Infrastructure Automation**
-- Replaces manual Bash hardening steps with declarative Ansible YAML playbooks for baseline Linux server configuration.
-- Automates kernel parameter tuning (`sysctl` TCP syncookies), UFW firewall rules, and SSH daemon configuration.
+**Ansible • Linux Security • GitHub Actions**
+- Replaces manual Bash steps with a single-host declarative Ansible playbook (`hardening.yaml`) using FQCNs (`ansible.builtin`, `ansible.posix`, `community.general`) for Ubuntu/Debian baseline configuration.
+- Automates `apt` safe upgrades, UFW firewall rules, one-time `sshd_config` backup with `sshd -t -f %s` validation, and `sysctl` kernel tuning (`tcp_syncookies`, optional IPv6 disable).
+- Validated via GitHub Actions CI (`Gitleaks`, `yamllint`, `ansible-playbook --syntax-check`, and `ansible-lint`).
 
 ### [Wazuh-Automated-SOC-Lab](https://github.com/Zeskr/Wazuh-Automated-SOC-Lab)
-**Wazuh • SIEM • Security Operations**
-- Documents hands-on Wazuh SIEM lab deployment, rule/alert configuration, and alert analysis workflows.
+**Wazuh • SIEM • MITRE ATT&CK • Python**
+- Home-lab walkthrough documenting containerized Wazuh Manager/Indexer/Dashboard deployment with a native Ubuntu agent streaming `/var/log/auth.log`.
+- Documents custom XML detection logic (`Rule 100001`, Level 12, MITRE `T1110.001`) escalating repeated Rule `5760` SSH failures (4 in 60s) and triggering `firewall-drop` Active Response (`iptables` `DROP`).
+- Includes a sequential `paramiko` lab simulation script (`mitre_t1110.py`) with GitHub Actions CI (`Gitleaks` and `py_compile`).
 
 ### [Enterprise-CTI-Dossier](https://github.com/Zeskr/Enterprise-CTI-Dossier)
 **Threat Intelligence • Passive OSINT • OPSEC**
