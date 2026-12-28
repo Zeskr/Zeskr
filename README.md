@@ -1,55 +1,36 @@
-# Zeskr | Cyber Threat Intelligence & Security Operations
+# Zeskr | Security Engineering & Defensive Automation
 
-I am a final-year cybersecurity student exploring the intersection of cyber threat intelligence, security operations, infrastructure automation, and vulnerability analysis. My current focus is on building practical threat-hunting dossiers, isolated OSINT workflows, and custom Python tooling to better understand both adversary infrastructure and defensive mechanisms.
+Final-year B.Tech Computer Science & Engineering student focused on security engineering, automation, and defensive operations. Building Python security tooling, hardened Linux labs, and structured threat intelligence documentation.
 
-## 🛠️ Skills & Technologies
--   **Threat Intelligence & OSINT:** Whonix, Tor, urlscan.io, AlienVault OTX, ICANN RDAP, MITRE ATT&CK, Diamond Model, Admiralty System.
--   **Languages & Automation:** Python (AsyncIO), Bash, Ansible (IaC), Docker, GitHub Actions (CI/CD).
--   **Defensive & Infrastructure:** Linux Server Administration, Wazuh (SIEM), UFW, tcpdump, Wireshark, PCAP Analysis.
--   **Offensive & AppSec:** Burp Suite, Nmap, Metasploit, Gobuster, Netcat, John the Ripper.
--   **Security Fundamentals:** OWASP Top 10, Threat Modeling, Root Cause Analysis, Vulnerability Triage.
+## Skills & Technologies
+- **Languages & Automation:** Python, Bash, Ansible, Docker, GitHub Actions
+- **Defensive & Infrastructure:** Linux Administration, Wazuh (SIEM), UFW, Wireshark, tcpdump
+- **Threat Intelligence & OSINT:** Whonix, Tor, urlscan.io, AlienVault OTX, ICANN RDAP, MITRE ATT&CK, Diamond Model, Admiralty System
+- **AppSec & Fundamentals:** Burp Suite, Nmap, OWASP Top 10, Root Cause Analysis, Vulnerability Triage
 
----
+## Projects
 
-## 🚀 Lab Environments & Projects
+### [Automated-IoC-Analyzer](https://github.com/Zeskr/Automated-IoC-Analyzer)
+**Python • AbuseIPDB v2 • Docker • GitHub Actions**
+- Parses failed SSH/PAM lines from Linux `auth.log` files and filters for unique, globally routable IPv4 addresses via `ipaddress` (skipping RFC 1918, loopback, link-local, CGNAT, and documentation ranges).
+- Enriches IPs against the AbuseIPDB v2 API (`requests.Session`, 10s timeouts, explicit HTTP `401`/`403`/`429` handling, null-safe JSON parsing) and exports formula-sanitized CSV triage reports sorted by score and report count.
+- Includes mocked `pytest` unit tests, a non-root `python:3.12-slim` Docker image, and SHA-pinned GitHub Actions CI (`Gitleaks`, `Bandit`, `pytest`, and `Trivy` scanning for fixable `HIGH`/`CRITICAL` CVEs).
 
-### 🕵️ [Enterprise-CTI-Dossier](https://github.com/Zeskr/Enterprise-CTI-Dossier)
-**Cyber Threat Intelligence • Dark Web OSINT • OPSEC**
-An end-to-end passive threat intelligence dossier covering isolated collection workflows and adversary infrastructure pivoting.
--   Establishes a multi-layered Whonix and Tor collection SOP (`01_OPSEC_Collection_SOP.pdf`) with verified zero WebRTC and DNS leak telemetry.
--   Corroborates Blackout ransomware leak claims (Suzlon Energy) via regulatory filings and pivots across `hxxps://hdfc-bnk[.]org/` phishing infrastructure (`02_Threat_Intel_Brief.pdf`).
--   Delivers structured CSV and JSON IOC feeds mapped to MITRE ATT&CK techniques and Admiralty confidence ratings.
+### [Ansible-Linux-Hardening](https://github.com/Zeskr/Ansible-Linux-Hardening)
+**Ansible • Linux Security • Infrastructure Automation**
+- Replaces manual Bash hardening steps with declarative Ansible YAML playbooks for baseline Linux server configuration.
+- Automates kernel parameter tuning (`sysctl` TCP syncookies), UFW firewall rules, and SSH daemon configuration.
 
-### 🛡️ [Ansible-Linux-Hardening](https://github.com/Zeskr/Ansible-Linux-Hardening) & [Wazuh-Automated-SOC-Lab](https://github.com/Zeskr/Wazuh-Automated-SOC-Lab)
-**Infrastructure Security • SIEM • Automation**
-A dual focus on deploying defensive infrastructure and monitoring it.
--   Transitions manual bash-script hardening to declarative, idempotent YAML deployments.
--   Automates kernel parameter tuning (TCP Syncookies), UFW firewall policies, and custom SSH daemon configurations.
--   Provides hands-on experience configuring and analyzing alerts within a Wazuh SIEM environment.
+### [Wazuh-Automated-SOC-Lab](https://github.com/Zeskr/Wazuh-Automated-SOC-Lab)
+**Wazuh • SIEM • Security Operations**
+- Documents hands-on Wazuh SIEM lab deployment, rule/alert configuration, and alert analysis workflows.
 
-### ⚙️ Automated Security Operations Tooling
-**Python • AsyncIO • DevSecOps**
-Custom Python tooling built to automate routine security analysis and infrastructure enumeration.
--   **[Automated-IoC-Analyzer](https://github.com/Zeskr/Automated-IoC-Analyzer) & [PCAP-Traffic-Analyzer](https://github.com/Zeskr/PCAP-Traffic-Analyzer):** Scripts developed for threat hunting and rapid payload extraction, secured via automated DevSecOps pipelines utilizing Bandit (SAST) and Trivy (Container Scanning).
--   **[Async-Network-Scanner](https://github.com/Zeskr/Async-Network-Scanner):** A high-throughput, non-blocking network scanner leveraging asynchronous programming principles for rapid infrastructure enumeration.
+### [Enterprise-CTI-Dossier](https://github.com/Zeskr/Enterprise-CTI-Dossier)
+**Threat Intelligence • Passive OSINT • OPSEC**
+- Documents an isolated Whonix/Tor passive collection SOP (`01_OPSEC_Collection_SOP.pdf`) and threat intelligence brief (`02_Threat_Intel_Brief.pdf`).
+- Reviews public ransomware leak claims (Suzlon Energy) alongside regulatory filings and pivots across defanged phishing infrastructure (`hxxps://hdfc-bnk[.]org/`).
+- Delivers structured CSV and JSON IOC feeds mapped to MITRE ATT&CK techniques and Admiralty ratings.
 
-### 🔬 [Vulnerability-Analysis-Writeups](https://github.com/Zeskr/Vulnerability-Analysis-Writeups)
-**Web Security • Root Cause Analysis**
-A documentation repository mapping theoretical vulnerabilities to practical exploitation and remediation.
--   Features deep-dive technical reports on High-Severity SSRF (chained with Open Redirection) and Java Insecure Deserialization (RCE).
--   Focuses on business logic impact and actionable developer fix recommendations.
-
----
-
-## 📝 Security Methodology
-Finding a vulnerability is only half the process. I structure my write-ups to ensure clarity for engineering teams, focusing on reproducible research and actionable fixes. My workflow includes:
--   **Security Control Mapping:** Documenting the defensive baseline before testing bypasses.
--   **Root Cause Analysis:** Deconstructing the underlying software architecture flaws that enable the exploit.
--   **Remediation & Defense:** Architecting mitigation strategies spanning application-layer code fixes and network-layer infrastructure defenses.
-
----
-
-## 🏆 Certifications & Platforms
--   **Continuous Learning:** [TryHackMe](https://tryhackme.com/p/Zeskr)
--   **Certifications:** IBM Cybersecurity Analyst Professional, Certified Ethical Hacker (CEH) Theory, Certified Ethical Hacker (CEH) Practical *(In Progress)*
----
+## Certifications & Platforms
+- **Certifications:** EC-Council Certified Ethical Hacker (CEH v13) — Theory | CEH Practical *(In Progress)* | IBM Cybersecurity Analyst Professional Certificate
+- **Hands-On Practice:** [TryHackMe](https://tryhackme.com/p/Zeskr)
